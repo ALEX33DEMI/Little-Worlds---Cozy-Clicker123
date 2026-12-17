@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a27">
+  <link rel="icon" type="image/png" href="logo.png?v=20261217-logo">
   <title>Little Worlds — a cozy clicker</title>
-    <link rel="stylesheet" href="style.css?v=20261216-cookie">
+    <link rel="stylesheet" href="style.css?v=20261217-logo">
 </head>
 <body>
   <main class="app">
     <header>
-      <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div><h1>Little Worlds</h1><p>A tiny place to make something grow</p></div></div>
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><img src="logo.png?v=20261217-logo" alt=""></div><div><h1>Little Worlds</h1><p>A tiny place to make something grow</p></div></div>
       <div class="top-actions"><span class="save-note" id="saveNote">Progress saves automatically</span><button class="ghost-btn" id="musicToggle" type="button" aria-pressed="true" title="Background music is separate from click effects">♫ Music on</button><label class="music-volume" for="musicVolume"><span>Music</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="60" aria-label="Background music volume"><output id="musicVolumeValue" for="musicVolume">60%</output></label><button class="ghost-btn" id="soundToggle" type="button" aria-pressed="false" title="Toggle button and game sound effects">♪ Effects off</button><button class="ghost-btn" id="resetBtn" type="button">↻ Start over</button></div>
     </header>
     <div class="layout">
@@ -60,7 +61,7 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="offline-card" id="offlineCard" hidden><div class="offline-box"><div class="offline-icon">🌙</div><div class="quest-kicker">While you were away</div><h2>Your world kept growing</h2><p id="offlineMessage">Your helpers collected some glow.</p><p>Helpers collect at half speed for up to 8 hours.</p><button class="quest-btn" id="offlineCollect" type="button">Collect glow ✨</button></div></div>
-    <script src="javascript.js?v=20261216-cookie"></script>
+    <script src="javascript.js?v=20261217-logo"></script>
 </body>
 </html>
 
