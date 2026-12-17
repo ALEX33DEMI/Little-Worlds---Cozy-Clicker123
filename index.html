@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <title>Little Worlds — a cozy clicker</title>
+    <link rel="stylesheet" href="style.css?v=20261216-cookie">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div><h1>Little Worlds</h1><p>A tiny place to make something grow</p></div></div>
+      <div class="top-actions"><span class="save-note" id="saveNote">Progress saves automatically</span><button class="ghost-btn" id="musicToggle" type="button" aria-pressed="true" title="Background music is separate from click effects">♫ Music on</button><label class="music-volume" for="musicVolume"><span>Music</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="60" aria-label="Background music volume"><output id="musicVolumeValue" for="musicVolume">60%</output></label><button class="ghost-btn" id="soundToggle" type="button" aria-pressed="false" title="Toggle button and game sound effects">♪ Effects off</button><button class="ghost-btn" id="resetBtn" type="button">↻ Start over</button></div>
+    </header>
+    <div class="layout">
+      <section class="panel play-panel" aria-label="Clicker game">
+        <div class="play-head"><div><div class="eyebrow">Your little world</div><h2 class="world-name" id="worldName">Mossy Meadow</h2></div><div class="world-level">WORLD LEVEL<strong id="level">1</strong></div></div>
+        <div class="score" aria-live="polite"><div class="score-number" id="score">0</div><div class="score-label" id="scoreLabel">glow collected</div><div class="combo-meter"><span id="comboLabel">COMBO ×1</span><div class="combo-track"><div class="combo-fill" id="comboFill"></div></div></div></div>
+        <div class="scene" id="scene">
+          <div class="stars"></div><div class="moon"></div><div class="hill back"></div><div class="hill"></div>
+          <button class="bonus-drop" id="bonusDrop" type="button" aria-label="Collect the bonus star" hidden>⭐</button>
+          <div class="click-wrap"><button class="click-orb" id="clickOrb" aria-label="Collect glow" type="button"><span id="mascotEmoji" aria-hidden="true">🐸</span><span class="keyboard-label" id="keyboardLabel" aria-hidden="true">SPACE</span><span class="squish-cube-art" aria-hidden="true"><i class="cube-eye left"></i><i class="cube-eye right"></i><i class="cube-smile"></i><i class="cube-blush left"></i><i class="cube-blush right"></i></span><span class="rainbow-paper" aria-hidden="true"><span class="paper-half paper-top"></span><span class="paper-half paper-bottom"></span><span class="paper-fiber"></span></span><span class="christmas-tree" aria-hidden="true"><span class="tree-star">✦</span><span class="tree-trunk"></span><span class="tree-layer tree-top"></span><span class="tree-layer tree-middle"></span><span class="tree-layer tree-bottom"></span><i class="tree-ornament bauble-red" style="--twinkle-delay:0ms"></i><i class="tree-ornament bauble-orange" style="--twinkle-delay:45ms"></i><i class="tree-ornament bauble-yellow" style="--twinkle-delay:90ms"></i><i class="tree-ornament bauble-green" style="--twinkle-delay:135ms"></i><i class="tree-ornament bauble-blue" style="--twinkle-delay:180ms"></i><i class="tree-ornament bauble-purple" style="--twinkle-delay:225ms"></i><i class="tree-ornament bauble-pink" style="--twinkle-delay:270ms"></i><i class="tree-ornament bauble-cyan" style="--twinkle-delay:315ms"></i></span><span class="cookie-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="cookie-crack-lines"></b></span></button><div class="resource-bag" id="resourceBag" aria-hidden="true" hidden>🎒<span class="bag-resource" id="bagResource">💎</span></div><div class="mascot-label" id="mascotLabel">Fern the Frog</div><div class="click-hint" id="clickHint">Tap your little world</div></div>
+        </div>
+        <div class="stats"><div class="stat"><strong id="perClick">1</strong><span>per tap</span></div><div class="stat"><strong id="perSecond">0</strong><span>per second</span></div><div class="stat"><strong id="totalTaps">0</strong><span>taps</span></div></div>
+      </section>
+      <aside class="side">
+        <section class="panel side-panel">
+          <div class="section-title"><h2>Pick a theme</h2><span>change the mood</span></div>
+          <div class="theme-list" id="themeList"></div>
+        </section>
+        <section class="panel side-panel">
+          <div class="section-title"><h2 id="featureTitle">Little helpers</h2><span id="featureSubtitle">make it grow</span></div>
+          <div class="tab-bar" role="tablist" aria-label="Game features">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="upgrades">Upgrades</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quests">Quests</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="awards">Awards</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="prestige">Prestige</button>
+          </div>
+          <div class="tab-panel" id="tab-upgrades">
+            <div class="upgrade-list">
+              <div class="upgrade"><div class="upgrade-icon">🫧</div><div class="upgrade-copy"><strong>Bright touch</strong><small>+1 glow per tap</small><div class="upgrade-count" id="touchCount">Owned: 0</div></div><button class="buy-btn" id="touchBuy" type="button">10 ✦</button></div>
+              <div class="upgrade"><div class="upgrade-icon">🧚</div><div class="upgrade-copy"><strong>Tiny helper</strong><small>+1 glow every second</small><div class="upgrade-count" id="helperCount">Owned: 0</div></div><button class="buy-btn" id="helperBuy" type="button">25 ✦</button></div>
+              <div class="upgrade"><div class="upgrade-icon">🌙</div><div class="upgrade-copy"><strong>Moon garden</strong><small>+5 glow every second</small><div class="upgrade-count" id="gardenCount">Owned: 0</div></div><button class="buy-btn" id="gardenBuy" type="button">120 ✦</button></div>
+              <div class="upgrade"><div class="upgrade-icon">🍀</div><div class="upgrade-copy"><strong>Lucky charm</strong><small>+5% chance for a 5× tap</small><div class="upgrade-count" id="luckyCount">Owned: 0 · max 10</div></div><button class="buy-btn" id="luckyBuy" type="button">90 ✦</button></div>
+              <div class="upgrade"><div class="upgrade-icon">☁️</div><div class="upgrade-copy"><strong>Cloud engine</strong><small>+20 glow every second</small><div class="upgrade-count" id="engineCount">Owned: 0</div></div><button class="buy-btn" id="engineBuy" type="button">600 ✦</button></div>
+            </div>
+            <div class="progress"><div class="progress-label"><span id="nextLabel">Next world level</span><span id="progressText">0 / 100</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+          </div>
+          <div class="tab-panel" id="tab-quests" hidden>
+            <div class="quest-card"><div class="quest-kicker" id="questKicker">World quest 1</div><h3 id="questName">A friendly start</h3><p id="questDescription">Tap 20 times in this world.</p><div class="progress"><div class="progress-label"><span id="questProgressText">0 / 20</span><span>progress</span></div><div class="progress-track"><div class="progress-fill" id="questProgressFill"></div></div></div><div class="quest-footer"><span class="quest-reward" id="questReward">Reward: 100 ✦</span><button class="quest-btn" id="questClaim" type="button" disabled>Claim</button></div></div>
+          </div>
+          <div class="tab-panel" id="tab-awards" hidden><div class="achievement-list" id="achievementList"></div></div>
+          <div class="tab-panel" id="tab-prestige" hidden>
+            <div class="prestige-card"><div class="quest-kicker">A fresh universe</div><h3>Starlight reset</h3><p>Begin again with a permanent glow bonus. Your themes and awards stay with you.</p><div class="prestige-count"><strong id="prestigeCount">0</strong><span>Star Shards<br><span id="prestigeBonus">+0% forever bonus</span></span></div><div class="progress"><div class="progress-label"><span id="prestigeProgressLabel">Next reset</span><span id="prestigeProgressText">0 / 5,000</span></div><div class="progress-track"><div class="progress-fill" id="prestigeProgressFill"></div></div></div><button class="quest-btn" id="prestigeBtn" type="button" disabled style="width:100%;margin-top:15px">Start a new universe</button></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="offline-card" id="offlineCard" hidden><div class="offline-box"><div class="offline-icon">🌙</div><div class="quest-kicker">While you were away</div><h2>Your world kept growing</h2><p id="offlineMessage">Your helpers collected some glow.</p><p>Helpers collect at half speed for up to 8 hours.</p><button class="quest-btn" id="offlineCollect" type="button">Collect glow ✨</button></div></div>
+    <script src="javascript.js?v=20261216-cookie"></script>
+</body>
+</html>
+
